@@ -9,6 +9,7 @@
 import { experience } from '@/content/experience'
 import { profile, socials } from '@/content/profile'
 import type { Project } from '@/content/projects'
+import { packages } from '@/content/rates'
 import { skillDomains } from '@/content/skills'
 import { siteDescription, siteName, siteUrl } from '@/lib/site'
 
@@ -70,6 +71,54 @@ export function homeJsonLd() {
         about: { '@id': personId },
         inLanguage: 'en',
       },
+    ],
+  }
+}
+
+/** The rate card: each package as an offer with its starting price. */
+export function rateCardJsonLd(title: string, description: string) {
+  const url = `${siteUrl}/rate-card`
+  return {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'BreadcrumbList',
+        '@id': `${url}#breadcrumb`,
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: 'Home', item: `${siteUrl}/` },
+          { '@type': 'ListItem', position: 2, name: 'Rate card', item: url },
+        ],
+      },
+      {
+        '@type': 'WebPage',
+        '@id': url,
+        url,
+        name: title,
+        description,
+        isPartOf: { '@id': websiteId },
+        breadcrumb: { '@id': `${url}#breadcrumb` },
+        mainEntity: { '@id': `${url}#catalog` },
+        author: { '@id': personId },
+        inLanguage: 'en',
+      },
+      {
+        '@type': 'OfferCatalog',
+        '@id': `${url}#catalog`,
+        name: 'Freelance development packages',
+        itemListElement: packages.map((p) => ({
+          '@type': 'Offer',
+          url: `${url}#${p.id}`,
+          priceSpecification: { '@type': 'PriceSpecification', priceCurrency: 'INR', minPrice: p.from },
+          itemOffered: {
+            '@type': 'Service',
+            name: p.name,
+            description: `${p.audience} Includes: ${p.includes.join(', ')}.`,
+            provider: { '@id': personId },
+          },
+        })),
+      },
+      person(),
+      website(),
     ],
   }
 }

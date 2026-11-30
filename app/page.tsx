@@ -7,6 +7,7 @@ import { Approach } from '@/components/lab/sections/approach'
 import { Capabilities } from '@/components/lab/sections/capabilities'
 import { Contact } from '@/components/lab/sections/contact'
 import { Hero } from '@/components/lab/sections/hero'
+import { RatesBand } from '@/components/lab/sections/rates-band'
 import { Work } from '@/components/lab/sections/work'
 import { WorldHost } from '@/components/lab/world/world-host'
 import { railStages, sceneData } from '@/content/lab'
@@ -45,6 +46,7 @@ export default function Home() {
         <About />
         <Capabilities />
         <Work />
+        <RatesBand />
         <Approach />
         <Contact />
       </div>

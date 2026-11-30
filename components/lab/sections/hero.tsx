@@ -1,4 +1,5 @@
-import { ArrowDown, MapPin } from "lucide-react";
+import Link from "next/link";
+import { ArrowDown, ArrowRight, MapPin } from "lucide-react";
 import { hero, profile } from "@/content/lab";
 import { CoreOrb } from "../fallbacks";
 import { ScrollLink } from "../scroll-link";
@@ -26,6 +27,10 @@ export function Hero() {
             <span className="l-status-dot" aria-hidden="true" />
             {hero.status}
           </span>
+          <Link href="/rate-card" className="l-status l-hero-rates">
+            Rate card
+            <ArrowRight aria-hidden="true" size={14} strokeWidth={2.25} />
+          </Link>
           <span className="l-hero-role">{hero.kicker}</span>
         </p>
 

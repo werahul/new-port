@@ -11,6 +11,7 @@ import { siteUrl } from '@/lib/site'
 export default function sitemap(): MetadataRoute.Sitemap {
   return [
     { url: `${siteUrl}/` },
+    { url: `${siteUrl}/rate-card` },
     ...caseStudySlugs.map((slug) => ({ url: `${siteUrl}/projects/${slug}` })),
   ]
 }
